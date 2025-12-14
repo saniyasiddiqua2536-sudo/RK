@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Future Bank | Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Segoe UI,Arial;
+ background:#f1f5f9;
+}
+
+/* LAYOUT */
+.container{
+ display:flex;
+ min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+ width:260px;
+ background:#020617;
+ color:white;
+ padding:20px 15px;
+ display:flex;
+ flex-direction:column;
+}
+.sidebar h2{
+ text-align:center;
+ margin-bottom:25px;
+ font-size:22px;
+}
+.sidebar button{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ font-size:16px;
+ border:none;
+ border-radius:8px;
+ background:#1f3c88;
+ color:white;
+ cursor:pointer;
+ text-align:left;
+}
+.sidebar button:hover{
+ background:#3559c7;
+}
+
+/* MAIN CONTENT */
+.main{
+ flex:1;
+ padding:30px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 10px 25px rgba(0,0,0,0.12);
+ max-width:900px;
+}
+h3{
+ margin-top:0;
+ font-size:22px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+}
+th,td{
+ padding:12px;
+ border-bottom:1px solid #ddd;
+ text-align:left;
+}
+.action{
+ background:#1f3c88;
+ color:white;
+ padding:10px 14px;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+ margin-right:5px;
+}
+.bad{
+ background:#b91c1c;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+ .container{flex-direction:column}
+ .sidebar{width:100%;flex-direction:row;overflow-x:auto}
+ .sidebar button{flex:1;margin:5px}
+ .main{padding:20px}
+ .card{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>🏦 Admin Panel</h2>
+<button onclick="show('users')">👥 Manage Users</button>
+<button onclick="show('loans')">📄 Loan Requests</button>
+<button onclick="show('fraud')">⚠ Fraud Detection</button>
+<button onclick="logout()">🚪 Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- MANAGE USERS -->
+<div class="card" id="users">
+<h3>Manage Users</h3>
+<table>
+<tr><th>User</th><th>Status</th><th>Action</th></tr>
+<tr>
+<td>user01</td>
+<td id="s1">Active</td>
+<td>
+<button class="action" onclick="block('s1')">Block</button>
+<button class="action" onclick="view()">View</button>
+</td>
+</tr>
+<tr>
+<td>user02</td>
+<td id="s2">Active</td>
+<td>
+<button class="action" onclick="block('s2')">Block</button>
+<button class="action" onclick="view()">View</button>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- LOAN REQUESTS -->
+<div class="card" id="loans" style="display:none">
+<h3>Loan Requests</h3>
+<table>
+<tr><th>User</th><th>Loan Type</th><th>Amount</th><th>Action</th></tr>
+<tr>
+<td>user01</td>
+<td>Home Loan</td>
+<td>₹5,00,000</td>
+<td>
+<button class="action" onclick="approve()">Approve</button>
+<button class="action bad" onclick="reject()">Reject</button>
+</td>
+</tr>
+<tr>
+<td>user02</td>
+<td>Personal Loan</td>
+<td>₹1,00,000</td>
+<td>
+<button class="action" onclick="approve()">Approve</button>
+<button class="action bad" onclick="reject()">Reject</button>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- FRAUD -->
+<div class="card" id="fraud" style="display:none">
+<h3>Fraud Detection</h3>
+<p>⚠ Suspicious Activities Detected</p>
+<ul>
+<li>user02 – High value transfer</li>
+<li>user05 – Multiple failed logins</li>
+</ul>
+<button class="action bad" onclick="alert('Account flagged for investigation')">
+Flag Account
+</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function show(id){
+ ["users","loans","fraud"].forEach(x=>{
+  document.getElementById(x).style.display="none";
+ });
+ document.getElementById(id).style.display="block";
+}
+function block(id){
+ document.getElementById(id).innerText="Blocked";
+ alert("User blocked successfully");
+}
+function view(){
+ alert("Viewing user details (Demo)");
+}
+function approve(){
+ alert("Loan approved successfully");
+}
+function reject(){
+ alert("Loan rejected");
+}
+function logout(){
+ location.href="index.html";
+}
+</script>
+
+</body>
+</html>

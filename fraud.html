@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reduced Fraud & Errors - Future Bank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+ margin:0;
+ font-family:"Segoe UI",sans-serif;
+ background:#eef2f7;
+ color:#222;
+ text-align:center;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 10px 25px rgba(0,0,0,0.12);
+ max-width:600px;
+ margin:auto;
+ margin-top:50px;
+}
+button{
+ background:#1f3c88;
+ color:white;
+ padding:12px 20px;
+ border:none;
+ border-radius:8px;
+ cursor:pointer;
+ margin:10px 0;
+}
+button:hover{opacity:0.9;}
+h2{margin-bottom:20px;}
+ul{text-align:left;}
+ul li{margin:8px 0;}
+#loader{
+ display:none;
+ border:6px solid #f3f3f3;
+ border-top:6px solid #1f3c88;
+ border-radius:50%;
+ width:40px;
+ height:40px;
+ animation:spin 1s linear infinite;
+ margin:auto;
+ margin-top:20px;
+}
+@keyframes spin{
+ 0%{transform:rotate(0deg);}
+ 100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>⿢ Reduced Fraud & Errors</h2>
+<p>Simulate AI-based fraud detection and error reduction:</p>
+
+<button onclick="startFraudCheck()">Start Fraud Check</button>
+
+<div id="loader"></div>
+
+<h3>Fraud Detection Log:</h3>
+<ul id="fraudLog">
+<li>System initialized ✅</li>
+</ul>
+
+<button onclick="goBack()">⬅ Back to Dashboard</button>
+</div>
+
+<script>
+function startFraudCheck(){
+ const loader = document.getElementById("loader");
+ const log = document.getElementById("fraudLog");
+ loader.style.display="block";
+
+ let steps = [
+   "Scanning recent transactions...",
+   "Analyzing unusual patterns...",
+   "Cross-checking user activity...",
+   "AI anomaly detection in progress...",
+   "Final verification..."
+ ];
+ let i = 0;
+
+ function runStep(){
+   if(i < steps.length){
+     log.innerHTML += "<li>"+steps[i]+"</li>";
+     i++;
+     setTimeout(runStep,1500); // 1.5 seconds per step
+   } else {
+     log.innerHTML += "<li>✅ No fraud detected! All transactions secure.</li>";
+     loader.style.display="none";
+     alert("Fraud check completed successfully!");
+   }
+ }
+ runStep();
+}
+
+function goBack(){
+ window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

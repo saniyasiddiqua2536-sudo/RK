@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>24×7 Banking Support - Future Bank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+ margin:0;
+ font-family:"Segoe UI",sans-serif;
+ background:#eef2f7;
+ color:#222;
+ text-align:center;
+ padding:20px;
+ transition:0.3s;
+}
+body.dark{background:#0f172a; color:#f1f5f9;}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 10px 25px rgba(0,0,0,0.12);
+ max-width:600px;
+ margin:auto;
+ margin-top:50px;
+ text-align:left;
+}
+input{
+ width:80%;
+ padding:12px;
+ margin:10px 0;
+ border-radius:6px;
+ border:1px solid #ccc;
+}
+button{
+ background:#1f3c88;
+ color:white;
+ padding:12px 20px;
+ border:none;
+ border-radius:8px;
+ cursor:pointer;
+ margin:5px;
+}
+button:hover{opacity:0.9;}
+h2{margin-bottom:20px;}
+#chatBox{
+ max-height:350px;
+ overflow-y:auto;
+ border:1px solid #ccc;
+ border-radius:8px;
+ padding:10px;
+ background:#f9f9f9;
+ margin-bottom:10px;
+}
+.message{
+ margin:5px 0;
+ padding:6px 10px;
+ border-radius:10px;
+ max-width:80%;
+ word-wrap: break-word;
+}
+.user{background:#1f3c88; color:white; margin-left:auto;}
+.bot{background:#ddd; color:#222; margin-right:auto;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>⿤ 24×7 Banking Support</h2>
+<p>Ask questions about your account, loans, transfers, and more.</p>
+
+<div id="chatBox"></div>
+
+<input type="text" id="userInput" placeholder="Type your question here...">
+<button onclick="sendMessage()">Send</button>
+<button onclick="goBack()">⬅ Back to Dashboard</button>
+<button onclick="document.body.classList.toggle('dark')">🌙 Toggle Theme</button>
+</div>
+
+<script>
+const chatBox = document.getElementById("chatBox");
+
+// Simulated AI responses
+function getBotResponse(msg){
+ msg = msg.toLowerCase();
+ if(msg.includes("balance")) return "Your current balance is ₹50,000.";
+ if(msg.includes("loan")) return "You can apply for Home, Education, Personal, or Business Loan.";
+ if(msg.includes("transfer")) return "Use the Transfer Money section to send money safely.";
+ if(msg.includes("fraud") || msg.includes("security")) return "AI monitors transactions 24×7 to prevent fraud.";
+ if(msg.includes("help")) return "I am here to assist! Ask about balance, loan, transfer, or fraud.";
+ return "Sorry, I didn't understand. Try asking about balance, loan, transfer, or fraud.";
+}
+
+// Send user message
+function sendMessage(){
+ const input = document.getElementById("userInput");
+ const msg = input.value.trim();
+ if(msg==="") return;
+
+ // Display user message
+ const userDiv = document.createElement("div");
+ userDiv.className="message user";
+ userDiv.innerText = msg;
+ chatBox.appendChild(userDiv);
+
+ input.value="";
+ chatBox.scrollTop = chatBox.scrollHeight;
+
+ // Display bot "typing..."
+ const botDiv = document.createElement("div");
+ botDiv.className="message bot";
+ botDiv.innerText = "AI is typing...";
+ chatBox.appendChild(botDiv);
+ chatBox.scrollTop = chatBox.scrollHeight;
+
+ // Simulate delay
+ setTimeout(()=>{
+   botDiv.innerText = getBotResponse(msg);
+ },1000);
+}
+
+// Go back to dashboard
+function goBack(){
+ window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
